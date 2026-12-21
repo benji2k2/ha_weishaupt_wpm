@@ -35,7 +35,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-      - run: pip install ruff pytest-homeassistant-custom-component
+      - run: pip install ruff pytest-homeassistant-custom-component "habluetooth<10"  # 10.0 dropped util.recover_adapter, which the test plugin still patches
       - run: ruff check custom_components tests tools
       - run: ruff format --check custom_components tests tools
       - run: python -m pytest -q
